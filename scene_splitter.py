@@ -1,21 +1,32 @@
 import os
+import json  # NEW: for saving the plan to a file
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from pydantic import BaseModel
+from pydantic import BaseModel, Field  # NEW: Field lets us describe each field
 
 load_dotenv()
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 MODEL = "gemini-3.5-flash-lite"
 
 
-# The blueprint: what every scene must contain
+class Character(BaseModel):
+    name: str
+    appearance: str = Field(description="Fixed look: age, build, hair, clothes, distinctive features")
+
+
 class Scene(BaseModel):
     scene_number: int
     setting: str
     characters: list[str]
     mood: str
     narration: str
+    visual_prompt: str = Field(description="One sentence: what the camera sees, with shot type and lighting")
+
+
+class StoryPlan(BaseModel):
+    characters: list[Character]
+    scenes: list[Scene]
 
 
 story = """
@@ -24,19 +35,43 @@ Inside is a map to a hidden island. He rows out through a storm,
 reaches the island at dawn, and discovers a garden of silver trees.
 """
 
+# CHANGED: a detailed prompt instead of one short line
+prompt = f"""Split this story into 3-5 cinematic scenes.
+First list every character with a detailed, fixed appearance.
+For each scene, write a visual_prompt: one sentence describing what the camera sees
+(subject, setting, shot type, lighting, cinematic film-still style).
+Whenever a character appears, copy their exact appearance text into the visual_prompt.
+
+Story:
+{story}"""
+
 try:
     resp = client.models.generate_content(
         model=MODEL,
-        contents=f"Split this story into 3-5 cinemṇatic scenes:\n{story}",
+        contents=prompt,  # CHANGED: uses the prompt above (also fixes the typo)
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
-            response_schema=list[Scene],
+            response_schema=StoryPlan,  # CHANGED: StoryPlan instead of list[Scene]
         ),
     )
-    scenes = resp.parsed  # a list of Scene objects, not plain text
-    for s in scenes:
-        print(f"Scene {s.scene_number}: {s.setting} ({s.mood})")
+    plan = resp.parsed  # CHANGED: one StoryPlan object, not a list
+
+    # NEW: print the characters
+    print("Characters:")
+    for c in plan.characters:
+        print(f"  {c.name}: {c.appearance}")
+
+    # CHANGED: loop over plan.scenes instead of scenes
+    for s in plan.scenes:
+        print(f"\nScene {s.scene_number}: {s.setting} ({s.mood})")
         print("  Characters:", ", ".join(s.characters))
         print("  Narration:", s.narration)
+        print("  Visual prompt:", s.visual_prompt)
+
+    # NEW: save everything to a file for the next pipeline steps
+    with open("story_plan.json", "w", encoding="utf-8") as f:
+        json.dump(plan.model_dump(), f, indent=2, ensure_ascii=False)
+    print("\nSaved story_plan.json")
+
 except Exception as e:
     print("Request failed:", e)
