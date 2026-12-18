@@ -22,6 +22,7 @@ class Scene(BaseModel):
     mood: str
     narration: str
     visual_prompt: str = Field(description="One sentence: what the camera sees, with shot type and lighting")
+    motion_prompt: str = Field(description="What moves in this 5-second clip: camera movement and subject action")
 
 
 class StoryPlan(BaseModel):
