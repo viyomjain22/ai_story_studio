@@ -13,6 +13,7 @@ MODEL = "gemini-3.5-flash-lite"
 class Character(BaseModel):
     name: str
     appearance: str = Field(description="Fixed look: age, build, hair, clothes, distinctive features")
+    short_look: str = Field(description="Max 10 words, e.g. 'old man, white beard, grey flat cap'")
 
 
 class Scene(BaseModel):
@@ -21,7 +22,7 @@ class Scene(BaseModel):
     characters: list[str]
     mood: str
     narration: str
-    visual_prompt: str = Field(description="One sentence: what the camera sees, with shot type and lighting")
+    visual_prompt: str = Field(description="Max 35 words: action first, then setting and time of day, then the character's short_look, then shot type. No style words.")
     motion_prompt: str = Field(description="What moves in this 5-second clip: camera movement and subject action")
 
 
@@ -38,10 +39,11 @@ reaches the island at dawn, and discovers a garden of silver trees.
 
 # CHANGED: a detailed prompt instead of one short line
 prompt = f"""Split this story into 3-5 cinematic scenes.
-First list every character with a detailed, fixed appearance.
-For each scene, write a visual_prompt: one sentence describing what the camera sees
-(subject, setting, shot type, lighting, cinematic film-still style).
-Whenever a character appears, copy their exact appearance text into the visual_prompt.
+First list every character with a detailed appearance and a short_look.
+For each scene, write a visual_prompt of at most 35 words, in this order:
+1) the main action or object, 2) the setting and time of day,
+3) the character's short_look (copied exactly), 4) the shot type.
+Do not include style words like "cinematic" or "film still"; those are added later in code.
 
 Story:
 {story}"""
