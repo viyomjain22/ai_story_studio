@@ -1,44 +1,55 @@
 {
   "characters": [
     {
-      "name": "Silas",
-      "appearance": "Age 55, weather-beaten face, thick grey beard, stocky build, wearing a heavy wool coat and knitted cap",
-      "short_look": "weather-beaten old man, thick grey beard, heavy wool coat"
+      "name": "Thomas",
+      "appearance": "A weathered 60-year-old man with deep wrinkles, silver hair, thick beard, wearing a heavy wool coat and rubber boots",
+      "short_look": "old man, silver hair, thick beard, heavy wool coat"
     }
   ],
   "scenes": [
     {
       "scene_number": 1,
-      "setting": "Rocky shoreline near a lighthouse",
+      "setting": "Rocky beach near a lighthouse at dusk",
       "characters": [
-        "Silas"
+        "Thomas"
       ],
-      "mood": "mysterious",
-      "narration": "Amidst the crashing waves, Silas discovers an unusual object washed ashore.",
-      "visual_prompt": "weather-beaten old man, thick grey beard, heavy wool coat lifting a glowing bottle, a single glowing bottle, rocky shoreline at dusk, wide shot",
-      "motion_prompt": "Camera pans slowly as the old man bends down to lift the glowing bottle from the wet sand."
+      "mood": "Mysterious and quiet",
+      "narration": "Amidst the crashing waves of the evening tide, a strange object caught the old keeper's eye.",
+      "visual_prompt": "old man, silver hair, thick beard, heavy wool coat picking up a glowing bottle, a single glowing glass bottle, rocky beach near a lighthouse at dusk, moody overcast twilight, medium shot, three-quarter view, face visible",
+      "motion_prompt": "Camera slowly pushes in as the man kneels and reaches out to pick up the bottle on the wet sand."
     },
     {
       "scene_number": 2,
-      "setting": "Stormy sea",
+      "setting": "Inside a dim lighthouse tower room",
       "characters": [
-        "Silas"
+        "Thomas"
       ],
-      "mood": "tense",
-      "narration": "He braves the raging storm, rowing fiercely toward an unknown destination guided by the map.",
-      "visual_prompt": "weather-beaten old man, thick grey beard, heavy wool coat rowing desperately, a small wooden rowboat with two oars, stormy sea at night, medium shot",
-      "motion_prompt": "Camera tracks alongside the rowboat as heavy waves crash and the old man pulls hard on the oars."
+      "mood": "Intrigued and focused",
+      "narration": "Uncorking the glass, he unrolled a parchment that spoke of forgotten lands.",
+      "visual_prompt": "old man, silver hair, thick beard, heavy wool coat unrolling a parchment, an ancient rolled map, inside a dim lighthouse tower room, harsh lantern light casting deep shadows, close-up shot, profile view",
+      "motion_prompt": "Camera pans slowly across the table as hands carefully unfurl the brittle paper map."
     },
     {
       "scene_number": 3,
-      "setting": "Hidden island",
+      "setting": "Turbulent dark ocean during a storm",
       "characters": [
-        "Silas"
+        "Thomas"
       ],
-      "mood": "wonder",
-      "narration": "As dawn breaks, he steps onto the shore and gazes upon a breathtaking sanctuary.",
-      "visual_prompt": "weather-beaten old man, thick grey beard, heavy wool coat standing in awe, a garden of many glowing silver trees, hidden island at dawn, wide shot",
-      "motion_prompt": "Camera slowly pushes in toward the old man while the silver leaves shimmer in the morning wind."
+      "mood": "Tense and determined",
+      "narration": "He braved the raging waters, rowing into the heart of the tempest.",
+      "visual_prompt": "old man, silver hair, thick beard, heavy wool coat rowing a wooden boat, a wooden rowing oar, turbulent dark ocean during a storm, violent storm at night, heavy rain, lightning, wide shot, side view",
+      "motion_prompt": "Camera shakes slightly tracking the small boat battling massive waves under flashing lightning."
+    },
+    {
+      "scene_number": 4,
+      "setting": "Mysterious island shore at dawn",
+      "characters": [
+        "Thomas"
+      ],
+      "mood": "Awe-inspiring and magical",
+      "narration": "As the storm cleared, the hidden shore revealed its impossible flora.",
+      "visual_prompt": "old man, silver hair, thick beard, heavy wool coat walking towards a forest, a cluster of glowing silver trees, mysterious island shore at dawn, warm golden dawn light, glowing, medium-wide shot, three-quarter view, face visible",
+      "motion_prompt": "Camera pulls back smoothly as the man steps onto the tranquil beach gazing at the radiant trees."
     }
   ]
 }

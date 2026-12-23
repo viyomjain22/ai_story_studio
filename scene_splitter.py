@@ -38,14 +38,12 @@ reaches the island at dawn, and discovers a garden of silver trees.
 """
 
 # CHANGED: a detailed prompt instead of one short line
-prompt = f"""Split this story into 3-5 cinematic scenes.
-First list every character with a detailed appearance and a short_look.
-For each scene, write a visual_prompt of at most 35 words, in this order:
+prompt = f"""For each scene, write a visual_prompt of at most 45 words, in this order:
 1) the character's short_look (copied exactly), 2) the main action,
-3)3) the key object. Use "a single ..." only for one lone object that must appear once
-(like one bottle). For groups or landscapes, name the whole thing, like
-"a garden of many glowing silver trees" or "a small wooden rowboat with two oars"., 4) the setting and time of day, 5) the shot type.
-Do not include style words like "cinematic" or "film still"; those are added later in code.
+3) the key object (use "a single ..." only for one lone object; for groups name the whole thing),
+4) the setting and time of day, 5) lighting and weather in strong visual words
+(e.g. "violent storm at night, heavy rain, lightning" or "warm golden dawn light, glowing"),
+6) the shot type and where the character faces (e.g. "three-quarter view, face visible").
 
 Story:
 {story}"""
