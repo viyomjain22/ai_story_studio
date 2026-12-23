@@ -22,7 +22,7 @@ class Scene(BaseModel):
     characters: list[str]
     mood: str
     narration: str
-    visual_prompt: str = Field(description="Max 35 words: action first, then setting and time of day, then the character's short_look, then shot type. No style words.")
+    visual_prompt: str = Field(description="Max 35 words, in order: the character's short_look copied exactly, the main action, the key object (say 'a single ...' if there is only one), the setting and time of day, the shot type. No style words.")
     motion_prompt: str = Field(description="What moves in this 5-second clip: camera movement and subject action")
 
 
@@ -41,8 +41,10 @@ reaches the island at dawn, and discovers a garden of silver trees.
 prompt = f"""Split this story into 3-5 cinematic scenes.
 First list every character with a detailed appearance and a short_look.
 For each scene, write a visual_prompt of at most 35 words, in this order:
-1) the main action or object, 2) the setting and time of day,
-3) the character's short_look (copied exactly), 4) the shot type.
+1) the character's short_look (copied exactly), 2) the main action,
+3)3) the key object. Use "a single ..." only for one lone object that must appear once
+(like one bottle). For groups or landscapes, name the whole thing, like
+"a garden of many glowing silver trees" or "a small wooden rowboat with two oars"., 4) the setting and time of day, 5) the shot type.
 Do not include style words like "cinematic" or "film still"; those are added later in code.
 
 Story:
